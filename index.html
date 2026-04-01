@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Riparian Buffer Species Showcase</title>
+  <meta name="description" content="A public-facing showcase of native trees and shrubs planted in a riparian buffer to protect water quality and strengthen landscape resilience." />
+  <style>
+    :root {
+      --bg: #eef3ea;
+      --panel: #fbfdf9;
+      --text: #213125;
+      --muted: #55695a;
+      --accent: #2f6b3f;
+      --accent-2: #8aa35f;
+      --border: rgba(33,49,37,0.12);
+      --shadow: 0 14px 34px rgba(33, 49, 37, 0.08);
+      --maxw: 1220px;
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(180deg, #f4f8f1 0%, #e9f0e4 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: min(100% - 2rem, var(--maxw));
+      margin-inline: auto;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(244, 248, 241, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .menu {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .menu a {
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.74);
+      color: var(--muted);
+      font-size: 0.9rem;
+      transition: 0.18s ease;
+    }
+
+    .menu a:hover {
+      background: #fff;
+      color: var(--accent);
+      border-color: rgba(47,107,63,0.25);
+    }
+
+    .hero {
+      padding: 3.6rem 0 2.2rem;
+    }
+
+    .hero-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 2rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 0.8rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(47,107,63,0.18);
+      color: var(--accent);
+      background: rgba(138,163,95,0.1);
+      font-size: 0.9rem;
+    }
+
+    h1, h2, h3 { line-height: 1.1; margin: 0 0 0.75rem; }
+    h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); }
+    h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+    h3 { font-size: clamp(1.45rem, 2vw, 1.85rem); color: var(--accent); }
+
+    .lead {
+      max-width: 72ch;
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .sections {
+      display: grid;
+      gap: 1.5rem;
+      padding-bottom: 3rem;
+    }
+
+    .species {
+      scroll-margin-top: 100px;
+      background: rgba(251,253,249,0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.2rem;
+    }
+
+    .species-row {
+      display: grid;
+      grid-template-columns: minmax(290px, 470px) 1fr;
+      gap: 1.35rem;
+      align-items: center;
+    }
+
+    .image-wrap {
+      overflow: hidden;
+      border-radius: 18px;
+      background: #dde6d8;
+      border: 1px solid var(--border);
+    }
+
+    .image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .content {
+      padding: 0.4rem 0.3rem;
+    }
+
+    .content p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 520px) 1fr;
+      gap: 1.35rem;
+      align-items: center;
+    }
+
+    .footer {
+      padding: 1.5rem 0 3rem;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.96rem;
+    }
+
+    @media (max-width: 920px) {
+      .nav-inner {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .menu {
+        justify-content: flex-start;
+      }
+
+      .species-row,
+      .intro-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">Riparian Buffer Species Showcase</a>
+      <nav class="menu" aria-label="Species sections">
+        <a href="#overview">Overview</a>
+        <a href="#buttonbush">Buttonbush</a>
+        <a href="#black-willow">Black Willow</a>
+        <a href="#speckled-alder">Speckled Alder</a>
+        <a href="#bur-oak">Bur Oak</a>
+        <a href="#bald-cypress">Bald Cypress</a>
+        <a href="#sweetgum">Sweetgum</a>
+        <a href="#bitternut-hickory">Bitternut Hickory</a>
+        <a href="#allegheny-serviceberry">Allegheny Serviceberry</a>
+        <a href="#black-chokeberry">Black Chokeberry</a>
+        <a href="#water-quality-data">Water Quality Data</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <span class="eyebrow">Public Demonstration Site</span>
+          <h1>Native Species for a Functional Riparian Buffer</h1>
+          <p class="lead">This site highlights native trees and shrubs planted to protect water quality, stabilize soil, support wildlife, and build a more resilient buffer around the pond and adjacent research landscape.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sections container">
+      <article class="species" id="overview">
+        <div class="intro-grid">
+          <div class="image-wrap"><img src="assets/images/time-series.png" alt="Time-series view of the riparian buffer zone and orchard landscape across years" /></div>
+          <div class="content">
+            <h3>Importance and Purpose of Riparian Buffers</h3>
+            <p>Riparian buffers are vegetated zones planted along waterways, ponds, and drainage pathways to slow runoff, trap sediment, absorb excess nutrients, and reduce erosion before pollutants reach open water. In working landscapes, they also provide shade, moderate water temperatures, strengthen streambanks and shorelines, and create habitat corridors that support birds, pollinators, amphibians, and other wildlife. The time-series image at left shows how this site has evolved over time from a simpler pond edge into a more intentionally managed and multifunctional riparian buffer integrated with surrounding research plantings. Together, these plantings are meant to demonstrate how native species can protect water quality while also improving ecological function and long-term landscape resilience.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="species" id="buttonbush">
+        <div class="species-row">
+          <div class="image-wrap"><img src="assets/images/button-bush.jpg" alt="Buttonbush flowers and foliage" /></div>
+          <div class="content">
+            <h3>Buttonbush</h3>
+            <p>Buttonbush is especially valuable in wet riparian zones because it tolerates seasonal flooding and saturated soils while helping anchor pond and stream edges. Its dense branching and fibrous root system slow shallow runoff, reduce bank erosion, and create structural habitat at the water’s edge. The spherical flowers are highly attractive to pollinators, while the plant also provides cover and food resources for birds and other wildlife. In a riparian buffer, buttonbush adds both ecological function and visual interest in the wetter transition zone nearest the water.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="species" id="black-willow">
+        <div class="species-row">
+          <div class="image-wrap"><img src="assets/images/black-willow.jpg" alt="Black willow foliage" /></div>
+          <div class="content">
+            <h3>Black Willow</h3>
+            <p>Black willow is one of the most important native trees for rapid stabilization of wet shorelines and disturbed riparian soils. It grows quickly, roots readily, and tolerates flooding, making it ideal for holding banks together where erosion pressure is highest. Its root system helps bind soil, while its canopy can eventually provide shade that reduces thermal stress on water. Black willow also contributes leaf litter and habitat structure that support aquatic and terrestrial food webs, making it a foundational species for establishing early riparian function.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="species" id="speckled-alder">
+        <div class="species-row">
+          <div class="image-wrap"><img src="assets/images/alder.jpg" alt="Speckled alder catkins and cones" /></div>
+          <div class="content">
+            <h3>Speckled Alder</h3>
+            <p>Speckled alder is a strong riparian shrub because it tolerates wet soils and helps improve both physical and biological soil function near waterways. As a nitrogen-fixing species, it can enrich low-fertility soils and support the development of surrounding vegetation during buffer establishment. Its dense stems slow runoff and trap sediment, while the shrub form provides valuable cover for birds and small wildlife. In a diverse planting, speckled alder helps fill the mid-story layer and strengthens the overall filtering and habitat capacity of the buffer.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="species" id="bur-oak">
+        <div class="species-row">
+          <div class="image-wrap"><img src="assets/images/bur-oak.jpg" alt="Bur oak acorn and leaves" /></div>
+          <div class="content">
+            <h3>Bur Oak</h3>
+            <p>Bur oak brings long-term structural stability and wildlife value to riparian buffers, especially on slightly higher ground adjacent to wetter zones. Its deep and extensive root system helps reinforce soil over time, while its large canopy contributes shade, leaf litter, and long-lived habitat complexity. The acorns are an important food source for birds and mammals, adding a seasonal wildlife resource to the planting. In a riparian setting, bur oak helps transition the buffer from shrub-dominated wet margins into a more durable and diverse woodland edge.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="species" id="bald-cypress">
+        <div class="species-row">
+          <div class="image-wrap"><img src="assets/images/bald-cypress.jpg" alt="Bald cypress foliage and cone" /></div>
+          <div class="content">
+            <h3>Bald Cypress</h3>
+            <p>Bald cypress is well suited to pond margins and saturated soils because it thrives under wet conditions that limit many other tree species. It contributes long-term root reinforcement and water-edge stability while adding vertical structure and distinctive seasonal character to the planting. Its tolerance of flooding makes it especially useful for low-lying portions of the buffer that experience prolonged soil moisture. In addition to stabilizing the site, bald cypress expands habitat diversity and demonstrates how resilient native trees can be matched to hydrologically challenging ground.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="species" id="sweetgum">
+        <div class="species-row">
+          <div class="image-wrap"><img src="assets/images/sweet-gum.jpg" alt="Sweetgum leaves and spiky fruit" /></div>
+          <div class="content">
+            <h3>Sweetgum</h3>
+            <p>Sweetgum contributes strong canopy development, seasonal leaf litter, and habitat structure in riparian plantings that extend beyond the immediate shoreline. Its roots help support soil stability, while its broad crown can increase shade and reduce surface heating in adjacent areas. Sweetgum also adds visual diversity and supports insects and wildlife associated with mixed hardwood systems. Within a riparian buffer, it helps build a layered and resilient tree community that complements wetter-edge shrubs and flood-tolerant species.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="species" id="bitternut-hickory">
+        <div class="species-row">
+          <div class="image-wrap"><img src="assets/images/bitternut-hickory.jpg" alt="Bitternut hickory nuts on branch" /></div>
+          <div class="content">
+            <h3>Bitternut Hickory</h3>
+            <p>Bitternut hickory is important in riparian buffers as a long-lived native canopy tree that strengthens the upper-story component of the planting. Its root system contributes to long-term soil retention, while the tree itself adds structural diversity and seasonal wildlife resources. Hickories help build a more mature woodland character over time, which can improve habitat continuity and buffer resilience. Even where nuts are not heavily used by people, they contribute to broader ecological function by supporting wildlife and strengthening the diversity of the planted stand.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="species" id="allegheny-serviceberry">
+        <div class="species-row">
+          <div class="image-wrap"><img src="assets/images/serviceberry.jpg" alt="Allegheny serviceberry fruit" /></div>
+          <div class="content">
+            <h3>Allegheny Serviceberry</h3>
+            <p>Allegheny serviceberry is a valuable native small tree for riparian buffers because it combines habitat value with a modest size that fits well into multi-layered plantings. Its early flowers support pollinators, and its fruit provides an important seasonal food source for birds and other wildlife. As part of the shrub and small-tree layer, it helps intercept rainfall, reduce splash erosion, and build diversity in the planting between taller canopy trees and lower shrubs. Serviceberry is especially useful where the goal is to create a buffer that is both ecologically functional and visually engaging for public education.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="species" id="black-chokeberry">
+        <div class="species-row">
+          <div class="image-wrap"><img src="assets/images/chokeberry.jpg" alt="Black chokeberry fruit clusters" /></div>
+          <div class="content">
+            <h3>Black Chokeberry</h3>
+            <p>Black chokeberry is well suited to riparian buffers because it tolerates variable moisture conditions and forms a dense shrub layer that helps slow runoff near the soil surface. That dense form improves sediment capture, protects bare ground, and provides cover for wildlife. Its flowers support pollinators and its dark fruits contribute food resources later in the season. In a diverse buffer, black chokeberry is especially useful for filling lower layers of the planting, where it increases ground-level filtering capacity and strengthens the transition from open edge to woody vegetation.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="species" id="water-quality-data">
+        <div class="species-row">
+          <div class="image-wrap"><img src="assets/images/under-construction.png" alt="Under construction sign" /></div>
+          <div class="content">
+            <h3>Water Quality Data</h3>
+            <p>This section features data for the water quality of the pond over time and will be expanded as the monitoring system and public-facing data display are completed.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>Designed as a public-facing showcase for native riparian buffer species and long-term site stewardship.</p>
+  </footer>
+</body>
+</html>
